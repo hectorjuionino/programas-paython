@@ -1,0 +1,38 @@
+# Fase 5 - Componente práctico: Prácticas simuladas
+# problema 3 :  inventario
+# autor : hector julio nino miranda
+# grupo :(213022A_2204)
+# programa : ingenieria electronica
+# centro : cead duitama
+    
+# Matriz de inventario: [codigo, nombre, stock_actual, stock_minimo]
+inventario = [
+    ["A01", "Cable UTP Cat6", 12, 20],
+    ["A02", "Conector RJ45", 85, 50],
+    ["A03", "Multimetro digital", 5, 5],
+    ["A04", "Cinta aislante", 8, 15],
+    ["A05", "Canaleta PVC", 1, 25],]
+
+
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+  """Calcula cuantas unidades pedir segun el stock actual y el minimo."""
+  if stock_actual < stock_minimo:
+    return stock_minimo - stock_actual
+  else:
+    return 0
+
+
+def mostrar_reporte(matriz_inventario):
+  """Muestra el nombre de cada articulo y la cantidad a solicitar."""
+  print("=== REPORTE DE REABASTECIMIENTO ===")
+  for fila in matriz_inventario:
+    nombre = fila[1]
+    stock_actual = fila[2]
+    stock_minimo = fila[3]
+
+    cantidad_pedir = calcular_cantidad_pedir(stock_actual, stock_minimo)
+    print(f"Articulo: {nombre} | Cantidad a pedir: {cantidad_pedir}")
+
+
+# Ejecutar  programa
+mostrar_reporte(inventario)
